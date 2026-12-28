@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints
+
+# Temporary model and tensor files
+*.pt.tmp
+*.onnx.tmp
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Raw dataset CSV (fetched or placed locally before running src/data.py)
+data/*.csv
+
+# Trained model checkpoints (reproducible via scripts/)
+models/*.pt

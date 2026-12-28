@@ -1,0 +1,244 @@
+{
+  "convention": {
+    "1": "increasing feature improves P(Good)",
+    "-1": "decreasing feature improves P(Good)",
+    "0": "unconstrained / ambiguous"
+  },
+  "feature_names": [
+    "ExternalRiskEstimate",
+    "MSinceOldestTradeOpen",
+    "MSinceMostRecentTradeOpen",
+    "AverageMInFile",
+    "NumSatisfactoryTrades",
+    "NumTrades60Ever2DerogPubRec",
+    "NumTrades90Ever2DerogPubRec",
+    "PercentTradesNeverDelq",
+    "MSinceMostRecentDelq",
+    "MaxDelq2PublicRecLast12M",
+    "MaxDelqEver",
+    "NumTotalTrades",
+    "NumTradesOpeninLast12M",
+    "PercentInstallTrades",
+    "MSinceMostRecentInqexcl7days",
+    "NumInqLast6M",
+    "NumInqLast6Mexcl7days",
+    "NetFractionRevolvingBurden",
+    "NetFractionInstallBurden",
+    "NumRevolvingTradesWBalance",
+    "NumInstallTradesWBalance",
+    "NumBank2NatlTradesWHighUtilization",
+    "PercentTradesWBalance"
+  ],
+  "directions": {
+    "ExternalRiskEstimate": 1,
+    "MSinceOldestTradeOpen": 1,
+    "MSinceMostRecentTradeOpen": 1,
+    "AverageMInFile": 1,
+    "NumSatisfactoryTrades": 1,
+    "NumTrades60Ever2DerogPubRec": -1,
+    "NumTrades90Ever2DerogPubRec": -1,
+    "PercentTradesNeverDelq": 1,
+    "MSinceMostRecentDelq": 1,
+    "MaxDelq2PublicRecLast12M": 1,
+    "MaxDelqEver": 1,
+    "NumTotalTrades": 0,
+    "NumTradesOpeninLast12M": -1,
+    "PercentInstallTrades": 0,
+    "MSinceMostRecentInqexcl7days": 1,
+    "NumInqLast6M": -1,
+    "NumInqLast6Mexcl7days": -1,
+    "NetFractionRevolvingBurden": -1,
+    "NetFractionInstallBurden": -1,
+    "NumRevolvingTradesWBalance": -1,
+    "NumInstallTradesWBalance": 0,
+    "NumBank2NatlTradesWHighUtilization": -1,
+    "PercentTradesWBalance": -1
+  },
+  "directions_list": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    -1,
+    -1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1
+  ],
+  "target_monotonic_features": [
+    "ExternalRiskEstimate",
+    "NetFractionRevolvingBurden",
+    "PercentTradesNeverDelq",
+    "NumInqLast6M"
+  ],
+  "target_monotonic_indices": [
+    0,
+    17,
+    7,
+    15
+  ],
+  "unconstrained_correlated_probe": "NumBank2NatlTradesWHighUtilization",
+  "unconstrained_correlated_probe_index": 21,
+  "short_term_mutable_features": [
+    "PercentInstallTrades",
+    "NumInqLast6M",
+    "NumInqLast6Mexcl7days",
+    "NetFractionRevolvingBurden",
+    "NetFractionInstallBurden",
+    "NumRevolvingTradesWBalance",
+    "NumInstallTradesWBalance",
+    "NumBank2NatlTradesWHighUtilization",
+    "PercentTradesWBalance"
+  ],
+  "short_term_mutable_indices": [
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "immutable_features": [
+    "ExternalRiskEstimate",
+    "MSinceOldestTradeOpen",
+    "MSinceMostRecentTradeOpen",
+    "AverageMInFile",
+    "NumSatisfactoryTrades",
+    "NumTrades60Ever2DerogPubRec",
+    "NumTrades90Ever2DerogPubRec",
+    "PercentTradesNeverDelq",
+    "MSinceMostRecentDelq",
+    "MaxDelq2PublicRecLast12M",
+    "MaxDelqEver",
+    "NumTotalTrades",
+    "NumTradesOpeninLast12M",
+    "MSinceMostRecentInqexcl7days"
+  ],
+  "immutable_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14
+  ],
+  "details": {
+    "ExternalRiskEstimate": {
+      "direction": 1,
+      "rationale": "Consolidated bureau risk score; higher indicates lower default risk"
+    },
+    "MSinceOldestTradeOpen": {
+      "direction": 1,
+      "rationale": "Longer credit history generally indicates lower risk"
+    },
+    "MSinceMostRecentTradeOpen": {
+      "direction": 1,
+      "rationale": "More time since opening a new trade implies less recent credit seeking"
+    },
+    "AverageMInFile": {
+      "direction": 1,
+      "rationale": "Older average account age indicates a more established credit file"
+    },
+    "NumSatisfactoryTrades": {
+      "direction": 1,
+      "rationale": "More accounts in good standing indicate lower risk"
+    },
+    "NumTrades60Ever2DerogPubRec": {
+      "direction": -1,
+      "rationale": "More trades 60+ days past due indicate higher risk"
+    },
+    "NumTrades90Ever2DerogPubRec": {
+      "direction": -1,
+      "rationale": "More trades 90+ days past due indicate higher risk"
+    },
+    "PercentTradesNeverDelq": {
+      "direction": 1,
+      "rationale": "Higher share of never-delinquent trades indicates lower risk"
+    },
+    "MSinceMostRecentDelq": {
+      "direction": 1,
+      "rationale": "More time since the last delinquency indicates lower risk (-7 mapped to max)"
+    },
+    "MaxDelq2PublicRecLast12M": {
+      "direction": 1,
+      "rationale": "Higher ordinal code means milder or no recent delinquency (0=derogatory, 7=never)"
+    },
+    "MaxDelqEver": {
+      "direction": 1,
+      "rationale": "Higher ordinal code means milder or no historical delinquency (2=derogatory, 8=never)"
+    },
+    "NumTotalTrades": {
+      "direction": 0,
+      "rationale": "Ambiguous: reflects both credit history depth and total debt exposure"
+    },
+    "NumTradesOpeninLast12M": {
+      "direction": -1,
+      "rationale": "More newly opened trades signal recent credit demand and higher risk"
+    },
+    "PercentInstallTrades": {
+      "direction": 0,
+      "rationale": "Credit mix ratio; not strictly monotonic with risk"
+    },
+    "MSinceMostRecentInqexcl7days": {
+      "direction": 1,
+      "rationale": "More time since the last inquiry indicates less recent credit seeking (-8 mapped to max)"
+    },
+    "NumInqLast6M": {
+      "direction": -1,
+      "rationale": "More recent credit inquiries indicate higher risk"
+    },
+    "NumInqLast6Mexcl7days": {
+      "direction": -1,
+      "rationale": "More recent credit inquiries (excluding last 7 days) indicate higher risk"
+    },
+    "NetFractionRevolvingBurden": {
+      "direction": -1,
+      "rationale": "Higher revolving balance-to-limit ratio indicates higher utilization risk"
+    },
+    "NetFractionInstallBurden": {
+      "direction": -1,
+      "rationale": "Higher installment balance relative to original loan indicates higher debt burden"
+    },
+    "NumRevolvingTradesWBalance": {
+      "direction": -1,
+      "rationale": "More revolving trades carrying active balances indicate higher risk"
+    },
+    "NumInstallTradesWBalance": {
+      "direction": 0,
+      "rationale": "Ambiguous mix of active installment accounts"
+    },
+    "NumBank2NatlTradesWHighUtilization": {
+      "direction": -1,
+      "rationale": "More bankcard/national accounts with high utilization indicate higher risk"
+    },
+    "PercentTradesWBalance": {
+      "direction": -1,
+      "rationale": "Higher percentage of trades carrying active balances indicates higher risk"
+    }
+  }
+}
