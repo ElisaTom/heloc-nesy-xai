@@ -33,3 +33,4 @@ data/*.csv
 
 # Trained model checkpoints (reproducible via scripts/)
 models/*.pt
+models/*.joblib

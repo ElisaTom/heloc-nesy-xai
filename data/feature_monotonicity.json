@@ -80,12 +80,24 @@
     -1
   ],
   "target_monotonic_features": [
+    "PercentTradesWBalance",
+    "NumInqLast6Mexcl7days",
+    "NetFractionInstallBurden",
+    "MaxDelqEver"
+  ],
+  "target_monotonic_indices": [
+    22,
+    16,
+    18,
+    10
+  ],
+  "core_monotone_guardrail_features": [
     "ExternalRiskEstimate",
     "NetFractionRevolvingBurden",
     "PercentTradesNeverDelq",
     "NumInqLast6M"
   ],
-  "target_monotonic_indices": [
+  "core_monotone_guardrail_indices": [
     0,
     17,
     7,

@@ -11,6 +11,6 @@ ltntorch==1.0.2
 interpret==0.7.8
 captum==0.9.0
 shap==0.51.0
-# Note: dice-ml==0.12 was tested in Step 0 and discarded for the PYT gradient
-# backend because single-query optimization stalled >30s on synthetic data.
-# Phase 4 implements the DiCE objective directly in PyTorch.
+# Note: dice-ml==0.12 was discarded for the PYT gradient backend because
+# single-query optimization stalled >30s on synthetic data; DiCE is
+# implemented directly in PyTorch instead.
