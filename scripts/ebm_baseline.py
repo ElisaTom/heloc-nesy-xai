@@ -5,6 +5,9 @@ import torch
 from interpret.glassbox import ExplainableBoostingClassifier
 from sklearn.metrics import accuracy_score, roc_auc_score
 
+import os
+import matplotlib.pyplot as plt
+
 X_train = torch.load("data/X_train.pt").numpy()
 y_train = torch.load("data/y_train.pt").numpy()
 X_val = torch.load("data/X_val.pt").numpy()
@@ -34,3 +37,18 @@ print("Constrained features:", targets)
 print("Validation accuracy:", round(accuracy_score(y_val, predictions), 4))
 print("Validation ROC-AUC:", round(roc_auc_score(y_val, probabilities), 4))
 
+
+explanation = model.explain_global()
+fig, axes = plt.subplots(2, 2, figsize=(10, 7))
+
+for ax, name in zip(axes.flat, targets):
+    curve = explanation.data(names.index(name))
+    ax.stairs(curve["scores"], curve["names"], baseline=None)
+    ax.set_title(name)
+    ax.set_xlabel("scaled value")
+    ax.set_ylabel("contribution to 'good payer'")
+
+plt.tight_layout()
+os.makedirs("figures", exist_ok=True)
+plt.savefig("figures/ebm_curves.png", dpi=150)
+print("Saved figures/ebm_curves.png")
